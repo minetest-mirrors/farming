@@ -1,76 +1,46 @@
 
 local S = core.get_translator("farming")
 local get_node = core.get_node
+local registered_nodes = core.registered_nodes
 
 -- default dry soil node
 
 local dry_soil = "farming:soil"
 
+-- Helper
+
+local function add_farm_soil(base_item, dry_name, wet_name)
+
+	if registered_nodes[base_item] then
+
+		core.override_item(base_item, {
+			soil = {
+				base = base_item,
+				dry = "farming:" .. (dry_name or "soil"),
+				wet = "farming:" .. (wet_name or "soil_wet")
+			}
+		})
+	end
+end
+
 -- add soil types to existing dirt blocks
 
-core.override_item("default:dirt", {
-	soil = {
-		base = "default:dirt", dry = "farming:soil", wet = "farming:soil_wet"
-	}
-})
-
-core.override_item("default:dirt_with_grass", {
-	soil = {
-		base = "default:dirt_with_grass", dry = "farming:soil", wet = "farming:soil_wet"
-	}
-})
-
-if core.registered_nodes["default:dirt_with_dry_grass"] then
-
-	core.override_item("default:dirt_with_dry_grass", {
-		soil = {
-			base = "default:dirt_with_dry_grass", dry = "farming:soil",
-			wet = "farming:soil_wet"
-		}
-	})
-end
-
-core.override_item("default:dirt_with_rainforest_litter", {
-	soil = {
-		base = "default:dirt_with_rainforest_litter", dry = "farming:soil",
-		wet = "farming:soil_wet"
-	}
-})
-
-if core.registered_nodes["default:dirt_with_coniferous_litter"] then
-
-	core.override_item("default:dirt_with_coniferous_litter", {
-		soil = {
-			base = "default:dirt_with_coniferous_litter", dry = "farming:soil",
-			wet = "farming:soil_wet"
-		}
-	})
-end
+add_farm_soil("default:dirt")
+add_farm_soil("default:dirt_with_grass")
+add_farm_soil("default:dirt_with_dry_grass")
+add_farm_soil("default:dirt_with_rainforest_litter")
+add_farm_soil("default:dirt_with_coniferous_litter")
 
 -- savanna soil
 
-if core.registered_nodes["default:dry_dirt"] then
+if registered_nodes["default:dry_dirt"] then
 
-	core.override_item("default:dry_dirt", {
-		soil = {
-			base = "default:dry_dirt", dry = "farming:dry_soil",
-			wet = "farming:dry_soil_wet"
-		}
-	})
-
-	core.override_item("default:dry_dirt_with_dry_grass", {
-		soil = {
-			base = "default:dry_dirt_with_dry_grass", dry = "farming:dry_soil",
-			wet = "farming:dry_soil_wet"
-		}
-	})
+	add_farm_soil("default:dry_dirt", "dry_soil", "dry_soil_wet")
+	add_farm_soil("default:dry_dirt_with_dry_grass", "dry_soil", "dry_soil_wet")
 
 	core.register_node("farming:dry_soil", {
 		description = S("Savanna Soil"),
-		tiles = {
-			"default_dry_dirt.png^farming_soil.png",
-			"default_dry_dirt.png"
-		},
+		tiles = {"default_dry_dirt.png^farming_soil.png", "default_dry_dirt.png"},
 		drop = "default:dry_dirt",
 		groups = {crumbly = 3, not_in_creative_inventory = 1, soil = 2, grassland = 1,
 				field = 1},
@@ -151,22 +121,22 @@ core.register_abm({
 
 	action = function(pos, node)
 
-		local ndef = core.registered_nodes[node.name]
-		local soil = ndef and ndef.soil
+		local def = registered_nodes[node.name]
+		local soil = def and def.soil
 
 		if not soil or not soil.wet or not soil.base or not soil.dry then return end
 
-		local nn = get_node({x = pos.x, y = pos.y + 1, z = pos.z}).name
-		local nndef = core.registered_nodes[nn]
+		local above = get_node({x = pos.x, y = pos.y + 1, z = pos.z}).name
+		local above_def = registered_nodes[above]
 
-		local plant = core.get_item_group(nn, "plant") ~= 0
-		local growing = core.get_item_group(nn, "growing") ~= 0
+		local plant = core.get_item_group(above, "plant") ~= 0
+		local growing = core.get_item_group(above, "growing") ~= 0
 
 		-- what's on top of soil, if solid/not plant change soil to dirt
-		if nndef and nndef.walkable and not plant and not growing then
+		if above_def and above_def.walkable and not plant and not growing then
 
 			if node.name ~= soil.base then
-				core.set_node(pos, {name = ndef.soil.base})
+				core.set_node(pos, {name = def.soil.base})
 			end
 
 			return
@@ -177,7 +147,7 @@ core.register_abm({
 
 			-- only change if it's not already wet soil
 			if node.name ~= soil.wet then
-				core.set_node(pos, {name = ndef.soil.wet})
+				core.set_node(pos, {name = def.soil.wet})
 			end
 
 			return

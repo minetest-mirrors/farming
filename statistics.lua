@@ -79,36 +79,36 @@ local function poisson(lambda, max)
 	local lambda_index = floor(4 * lambda + 0.5)
 	local cdfs = cdf_table[lambda_index]
 
-	if cdfs then
+	if not cdfs then
 
-		lambda = 0.25 * lambda_index
-
-		if u < cdfs[0] then return 0 end
-		if max > #cdfs then max = #cdfs + 1 else max = floor(max) end
-		if u >= cdfs[max - 1] then return max end
-
-		if max > 4 then  -- Binary search
-
-			local s = 0
-
-			while s + 1 < max do
-
-				local m = floor(0.5 * (s + max))
-
-				if u < cdfs[m] then max = m else s = m end
-			end
-		else
-			for i = 1, max - 1 do
-				if u < cdfs[i] then return i end
-			end
-		end
-
-		return max
-	else
 		local x = lambda + sqrt(lambda) * std_normal(u)
 
 		return (x < 0.5 and 0) or (x >= max - 0.5 and max) or floor(x + 0.5)
 	end
+
+	lambda = 0.25 * lambda_index
+
+	if u < cdfs[0] then return 0 end
+	if max > #cdfs then max = #cdfs + 1 else max = floor(max) end
+	if u >= cdfs[max - 1] then return max end
+
+	if max > 4 then  -- Binary search
+
+		local s = 0
+
+		while s + 1 < max do
+
+			local m = floor(0.5 * (s + max))
+
+			if u < cdfs[m] then max = m else s = m end
+		end
+	else
+		for i = 1, max - 1 do
+			if u < cdfs[i] then return i end
+		end
+	end
+
+	return max
 end
 
 -- Error and Inverse error functions

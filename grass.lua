@@ -8,7 +8,7 @@ end
 
 -- Override grass to drop wheat and oat seeds
 
-local rarity_lookup = {[1] = 50, [2] = 50, [3] = 50, [4] = 5, [5] = 5}
+local rarity_lookup = {[1] = 50, [2] = 50, [3] = 25, [4] = 5, [5] = 5}
 
 if core.registered_nodes["default:grass_1"] then
 
@@ -19,7 +19,7 @@ if core.registered_nodes["default:grass_1"] then
 				max_items = 1,
 				items = {
 					{items = {"farming:seed_wheat"}, rarity = rarity_lookup[i]},
-					{items = {has("farming:seed_oat")},rarity = rarity_lookup[i]},
+					{items = {has("farming:seed_oat")}, rarity = rarity_lookup[i]},
 					{items = {"default:grass_1"}}
 				}
 			}
@@ -71,11 +71,11 @@ if farming.mcl then
 			max_items = 1,
 			items = {
 				{items = {"mcl_farming:wheat_seeds"}, rarity = 5},
-				{items = {has("farming:seed_oat")},rarity = 5},
+				{items = {has("farming:seed_oat")}, rarity = 5},
 				{items = {has("farming:seed_barley")}, rarity = 5},
-				{items = {has("farming:seed_rye")},rarity = 5},
+				{items = {has("farming:seed_rye")}, rarity = 5},
 				{items = {"farming:seed_cotton"}, rarity = 8},
-				{items = {has("farming:seed_rice")},rarity = 8}
+				{items = {has("farming:seed_rice")}, rarity = 8}
 			}
 		}
 	})
