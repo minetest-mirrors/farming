@@ -142,11 +142,10 @@ core.register_abm({
 			return
 		end
 
-		-- check if water is within 3 nodes
+		-- is water nearby
 		if core.find_node_near(pos, 3, {"group:water"}) then
 
-			-- only change if it's not already wet soil
-			if node.name ~= soil.wet then
+			if node.name ~= soil.wet then -- only change dry soil to wet
 				core.set_node(pos, {name = def.soil.wet})
 			end
 

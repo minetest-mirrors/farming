@@ -202,8 +202,7 @@ core.register_node("farming:coffee_cup", {
 	paramtype = "light",
 	walkable = false,
 	selection_box = {
-		type = "fixed",
-		fixed = {-0.25, -0.5, -0.25, 0.25, 0.25, 0.25}
+		type = "fixed", fixed = {-0.25, -0.5, -0.25, 0.25, 0.25, 0.25}
 	},
 	groups = {vessel = 1, dig_immediate = 3, attached_node = 1, drink = 1, handy = 1},
 	is_ground_content = false,
@@ -258,11 +257,24 @@ core.register_craftitem("farming:chili_powder", {
 
 -- Carrot juice
 
-core.register_craftitem("farming:carrot_juice", {
+core.register_node("farming:carrot_juice", {
 	description = S("Carrot Juice"),
 	inventory_image = "farming_carrot_juice.png",
-	on_use = core.item_eat(4, "vessels:drinking_glass"),
-	groups = {vessel = 1, drink = 1}
+	wield_image = "farming_carrot_juice.png",
+	drawtype = "plantlike",
+	visual_scale = 0.8,
+	paramtype = "light",
+	tiles = {"farming_carrot_juice.png"},
+	groups = {
+		vessel = 1, handy = 1, dig_immediate = 3, attached_node = 1,
+		compostability = 35, drink = 1
+	},
+	is_ground_content = false,
+	sounds = farming.node_sound_defaults(),
+	selection_box = {
+		type = "fixed", fixed = {-0.25, -0.5, -0.25, 0.25, 0.3, 0.25}
+	},
+	on_use = core.item_eat(4, "vessels:drinking_glass")
 })
 
 farming.add_eatable("farming:carrot_juice", 4, 3)
@@ -335,10 +347,22 @@ farming.add_eatable("farming:toast_sandwich", 4)
 
 -- glass of water
 
-core.register_craftitem("farming:glass_water", {
+core.register_node("farming:glass_water", {
 	description = S("Glass of Water"),
 	inventory_image = "farming_water_glass.png",
-	groups = {food_glass_water = 1, flammable = 3, vessel = 1}
+	wield_image = "farming_water_glass.png",
+	drawtype = "plantlike",
+	visual_scale = 0.8,
+	paramtype = "light",
+	tiles = {"farming_water_glass.png"},
+	groups = {
+		vessel = 1, handy = 1, dig_immediate = 3, attached_node = 1, drink = 1
+	},
+	is_ground_content = false,
+	sounds = farming.node_sound_defaults(),
+	selection_box = {
+		type = "fixed", fixed = {-0.25, -0.5, -0.25, 0.25, 0.3, 0.25}
+	}
 })
 
 -- Sugar cube
@@ -572,11 +596,23 @@ farming.add_eatable("farming:apple_pie", 6)
 
 -- Cactus Juice
 
-core.register_craftitem("farming:cactus_juice", {
+core.register_node("farming:cactus_juice", {
 	description = S("Cactus Juice"),
 	inventory_image = "farming_cactus_juice.png",
-	groups = {vessel = 1, drink = 1, compostability = 55},
-
+	wield_image = "farming_cactus_juice.png",
+	drawtype = "plantlike",
+	visual_scale = 0.8,
+	paramtype = "light",
+	tiles = {"farming_cactus_juice.png"},
+	groups = {
+		vessel = 1, handy = 1, dig_immediate = 3, attached_node = 1,
+		compostability = 55, drink = 1
+	},
+	is_ground_content = false,
+	sounds = farming.node_sound_defaults(),
+	selection_box = {
+		type = "fixed", fixed = {-0.25, -0.5, -0.25, 0.25, 0.3, 0.25}
+	},
 	on_use = function(itemstack, user, pointed_thing)
 
 		if user then
@@ -656,11 +692,24 @@ farming.add_eatable("farming:salad", 8)
 
 -- Triple Berry Smoothie
 
-core.register_craftitem("farming:smoothie_berry", {
+core.register_node("farming:smoothie_berry", {
 	description = S("Triple Berry Smoothie"),
 	inventory_image = "farming_berry_smoothie.png",
-	on_use = core.item_eat(6, "vessels:drinking_glass"),
-	groups = {vessel = 1, drink = 1, compostability = 65}
+	wield_image = "farming_berry_smoothie.png",
+	drawtype = "plantlike",
+	visual_scale = 0.8,
+	paramtype = "light",
+	tiles = {"farming_berry_smoothie.png"},
+	groups = {
+		vessel = 1, handy = 1, dig_immediate = 3, attached_node = 1,
+		compostability = 65, drink = 1
+	},
+	is_ground_content = false,
+	sounds = farming.node_sound_defaults(),
+	selection_box = {
+		type = "fixed", fixed = {-0.25, -0.5, -0.25, 0.25, 0.3, 0.25}
+	},
+	on_use = core.item_eat(6, "vessels:drinking_glass")
 })
 
 farming.add_eatable("farming:smoothie_berry", 6, 3)
@@ -781,11 +830,24 @@ core.register_craftitem("farming:gingerbread_man", {
 farming.add_eatable("farming:gingerbread_man", 2)
 
 -- Mint tea
-core.register_craftitem("farming:mint_tea", {
+
+core.register_node("farming:mint_tea", {
 	description = S("Mint Tea"),
 	inventory_image = "farming_mint_tea.png",
-	on_use = core.item_eat(2, a.drinking_glass),
-	groups = {drink = 1}
+	wield_image = "farming_mint_tea.png",
+	drawtype = "torchlike",
+	visual_scale = 0.7,
+	paramtype = "light",
+	tiles = {"farming_mint_tea.png"},
+	groups = {
+		vessel = 1, handy = 1, dig_immediate = 3, attached_node = 1, drink = 1
+	},
+	is_ground_content = false,
+	sounds = farming.node_sound_defaults(),
+	selection_box = {
+		type = "fixed", fixed = {-0.25, -0.5, -0.25, 0.25, 0.3, 0.25}
+	},
+	on_use = core.item_eat(2, a.drinking_glass)
 })
 
 farming.add_eatable("farming:mint_tea", 2, 3)
@@ -845,11 +907,24 @@ farming.add_eatable("farming:pineapple_ring", 1)
 
 -- Pineapple juice
 
-core.register_craftitem("farming:pineapple_juice", {
+core.register_node("farming:pineapple_juice", {
 	description = S("Pineapple Juice"),
 	inventory_image = "farming_pineapple_juice.png",
-	on_use = core.item_eat(4, "vessels:drinking_glass"),
-	groups = {vessel = 1, drink = 1, compostability = 35}
+	wield_image = "farming_pineapple_juice.png",
+	drawtype = "plantlike",
+	visual_scale = 0.8,
+	paramtype = "light",
+	tiles = {"farming_pineapple_juice.png"},
+	groups = {
+		vessel = 1, handy = 1, dig_immediate = 3, attached_node = 1,
+		compostability = 35, drink = 1
+	},
+	is_ground_content = false,
+	sounds = farming.node_sound_defaults(),
+	selection_box = {
+		type = "fixed", fixed = {-0.25, -0.5, -0.25, 0.25, 0.3, 0.25}
+	},
+	on_use = core.item_eat(4, "vessels:drinking_glass")
 })
 
 farming.add_eatable("farming:pineapple_juice", 4, 3)
@@ -884,11 +959,24 @@ farming.add_eatable("farming:pumpkin_bread", 8)
 
 -- Raspberry smoothie
 
-core.register_craftitem("farming:smoothie_raspberry", {
+core.register_node("farming:smoothie_raspberry", {
 	description = S("Raspberry Smoothie"),
 	inventory_image = "farming_raspberry_smoothie.png",
-	on_use = core.item_eat(2, "vessels:drinking_glass"),
-	groups = {vessel = 1, drink = 1, compostability = 65}
+	wield_image = "farming_raspberry_smoothie.png",
+	drawtype = "plantlike",
+	visual_scale = 0.8,
+	paramtype = "light",
+	tiles = {"farming_raspberry_smoothie.png"},
+	groups = {
+		vessel = 1, handy = 1, dig_immediate = 3, attached_node = 1,
+		compostability = 65, drink = 1
+	},
+	is_ground_content = false,
+	sounds = farming.node_sound_defaults(),
+	selection_box = {
+		type = "fixed", fixed = {-0.25, -0.5, -0.25, 0.25, 0.3, 0.25}
+	},
+	on_use = core.item_eat(2, "vessels:drinking_glass")
 })
 
 farming.add_eatable("farming:smoothie_raspberry", 2, 3)
