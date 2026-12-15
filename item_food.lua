@@ -206,14 +206,14 @@ core.register_node("farming:coffee_cup", {
 	},
 	groups = {vessel = 1, dig_immediate = 3, attached_node = 1, drink = 1, handy = 1},
 	is_ground_content = false,
-	on_use = core.item_eat(2, "vessels:drinking_glass"),
+	on_use = core.item_eat(2, a.drinking_glass),
 	sounds = farming.node_sound_glass_defaults()
 })
 
 farming.add_eatable("farming:coffee_cup", 2, 3)
 
 core.register_alias("farming:coffee_cup_hot", "farming:coffee_cup")
-core.register_alias("farming:drinking_cup", "vessels:drinking_glass")
+core.register_alias("farming:drinking_cup", a.drinking_glass)
 
 -- Bar of of dark chocolate (thx to Ice Pandora for her deviantart.com chocolate tutorial)
 
@@ -274,7 +274,7 @@ core.register_node("farming:carrot_juice", {
 	selection_box = {
 		type = "fixed", fixed = {-0.25, -0.5, -0.25, 0.25, 0.3, 0.25}
 	},
-	on_use = core.item_eat(4, "vessels:drinking_glass")
+	on_use = core.item_eat(4, a.drinking_glass)
 })
 
 farming.add_eatable("farming:carrot_juice", 4, 3)
@@ -619,8 +619,7 @@ core.register_node("farming:cactus_juice", {
 
 			local num = math.random(5) == 1 and -1 or 2
 
-			return core.do_item_eat(num, "vessels:drinking_glass",
-					itemstack, user, pointed_thing)
+			return core.do_item_eat(num, a.drinking_glass, itemstack, user, pointed_thing)
 		end
 	end
 })
@@ -709,7 +708,7 @@ core.register_node("farming:smoothie_berry", {
 	selection_box = {
 		type = "fixed", fixed = {-0.25, -0.5, -0.25, 0.25, 0.3, 0.25}
 	},
-	on_use = core.item_eat(6, "vessels:drinking_glass")
+	on_use = core.item_eat(6, a.drinking_glass)
 })
 
 farming.add_eatable("farming:smoothie_berry", 6, 3)
@@ -924,7 +923,7 @@ core.register_node("farming:pineapple_juice", {
 	selection_box = {
 		type = "fixed", fixed = {-0.25, -0.5, -0.25, 0.25, 0.3, 0.25}
 	},
-	on_use = core.item_eat(4, "vessels:drinking_glass")
+	on_use = core.item_eat(4, a.drinking_glass)
 })
 
 farming.add_eatable("farming:pineapple_juice", 4, 3)
@@ -976,7 +975,7 @@ core.register_node("farming:smoothie_raspberry", {
 	selection_box = {
 		type = "fixed", fixed = {-0.25, -0.5, -0.25, 0.25, 0.3, 0.25}
 	},
-	on_use = core.item_eat(2, "vessels:drinking_glass")
+	on_use = core.item_eat(2, a.drinking_glass)
 })
 
 farming.add_eatable("farming:smoothie_raspberry", 2, 3)
@@ -1064,7 +1063,7 @@ core.register_node("farming:soy_milk", {
 	selection_box = {
 		type = "fixed", fixed = {-0.3, -0.5, -0.3, 0.3, 0.5, 0.3}
 	},
-	on_use = core.item_eat(2, "vessels:drinking_glass"),
+	on_use = core.item_eat(2, a.drinking_glass),
 	groups = {
 		vessel = 1, food_milk_glass = 1, dig_immediate = 3, handy = 1,
 		attached_node = 1, drink = 1, compostability = 65

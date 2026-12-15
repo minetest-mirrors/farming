@@ -125,7 +125,7 @@ core.register_craft({
 	},
 	replacements = {
 		{"farming:baking_tray", "farming:baking_tray"},
-		{a.skillet, a.skillet}, {"group:food_oil", "vessels:glass_bottle"}
+		{a.skillet, a.skillet}, {"group:food_oil", a.glass_bottle}
 	}
 })
 
@@ -153,7 +153,7 @@ core.register_craft({
 		{"", a.saucepan, ""}
 	},
 	replacements = {
-		{"group:food_milk_glass", "vessels:drinking_glass"}, {a.saucepan, a.saucepan}
+		{"group:food_milk_glass", a.drinking_glass}, {a.saucepan, a.saucepan}
 	}
 })
 
@@ -166,7 +166,7 @@ core.register_craft({
 		{"group:food_milk_glass", "group:food_flour", "group:food_milk_glass"}
 	},
 	replacements = {
-		{"group:food_milk_glass", "vessels:drinking_glass 2"}
+		{"group:food_milk_glass", a.drinking_glass .. " 2"}
 	}
 })
 
@@ -193,7 +193,7 @@ core.register_craft({
 		{"", a.pot, ""},
 	},
 	replacements = {
-		{a.pot, a.pot}, {"group:food_oil", "vessels:glass_bottle"}
+		{a.pot, a.pot}, {"group:food_oil", a.glass_bottle}
 	}
 })
 
@@ -361,7 +361,7 @@ core.register_craft({
 	recipe = {
 		{a.juicer},
 		{"group:food_carrot"},
-		{"vessels:drinking_glass"}
+		{a.drinking_glass}
 	},
 	replacements = {
 		{"group:food_juicer", "farming:juicer"}
