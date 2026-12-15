@@ -3,16 +3,30 @@ local a = farming.recipe_items
 
 -- Cinnamon Powder
 
-core.register_craft({
-	output = "farming:cinnamon_ground",
-	recipe = {
-		{"default:acacia_bush_stem", "farming:baking_tray", "farming:mortar_pestle"}
-	},
-	replacements = {
-		{"farming:mortar_pestle", "farming:mortar_pestle"},
-		{"farming:baking_tray", "farming:baking_tray"}
-	}
-})
+if farming.mcl then
+
+	core.register_craft({
+		output = "farming:cinnamon_ground 2",
+		recipe = {
+			{"mcl_stairs:slab_acacia_bark", "farming:baking_tray", "farming:mortar_pestle"}
+		},
+		replacements = {
+			{"farming:mortar_pestle", "farming:mortar_pestle"},
+			{"farming:baking_tray", "farming:baking_tray"}
+		}
+	})
+else
+	core.register_craft({
+		output = "farming:cinnamon_ground",
+		recipe = {
+			{"default:acacia_bush_stem", "farming:baking_tray", "farming:mortar_pestle"}
+		},
+		replacements = {
+			{"farming:mortar_pestle", "farming:mortar_pestle"},
+			{"farming:baking_tray", "farming:baking_tray"}
+		}
+	})
+end
 
 -- Cinnamon Roll
 
@@ -856,7 +870,7 @@ core.register_craft({
 core.register_craft({
 	output = "farming:egg_vegan",
 	recipe = {
-		{"group:food_cornstarch", "group:food_glass_water", "dye:orange"}
+		{"group:food_cornstarch", "group:food_glass_water", a.dye_orange}
 	},
 	replacements = {
 		{"group:food_glass_water", a.drinking_glass}
@@ -1001,7 +1015,7 @@ core.register_craft({
 	output = "farming:potato_salad",
 	recipe = {
 		{"group:food_cucumber"},
-		{"farming:baked_potato"},
+		{a.baked_potato},
 		{"group:food_bowl"}
 	}
 })
@@ -1131,7 +1145,7 @@ core.register_craft( {
 	output = "farming:soy_milk",
 	recipe = {
 		{"group:food_soy", "group:food_soy", "group:food_soy"},
-		{"farming:vanilla_extract", "bucket:bucket_water", a.drinking_glass}
+		{"farming:vanilla_extract", a.bucket_water, a.drinking_glass}
 	},
 	replacements = {
 		{a.bucket_water, a.bucket_empty},
@@ -1613,9 +1627,11 @@ core.register_craft({output = a.dye_green, recipe = {{"farming:beans"}}})
 core.register_craft({output = a.dye_red, recipe = {{"group:food_beetroot"}}})
 core.register_craft({output = a.dye_blue, recipe = {{"farming:blueberries"}}})
 core.register_craft({output = a.dye_red, recipe = {{"farming:chili_pepper"}}})
-core.register_craft({output = a.dye_brown, recipe = {{"farming:cocoa_beans"}}})
 core.register_craft({output = a.dye_violet, recipe = {{"farming:grapes"}}})
 core.register_craft({output = a.dye_yellow, recipe = {{"group:food_onion"}}})
+if not farming.mcl then
+	core.register_craft({output = a.dye_brown, recipe = {{"farming:cocoa_beans"}}})
+end
 
 -- fuel items
 

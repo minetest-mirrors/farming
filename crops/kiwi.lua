@@ -218,6 +218,7 @@ local def = {
 
 if mod_mcl then
 	def.place_on = "mcl_core:dirt_with_grass"
+	def.biomes = {"Savanna"}
 elseif mod_def then
 	def.place_on = {"default:dry_dirt_with_dry_grass",
 			"ebiomes:dirt_with_jungle_savanna_grass"}

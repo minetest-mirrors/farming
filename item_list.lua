@@ -60,6 +60,8 @@ farming.recipe_items = {
 	clay_brick = "default:clay_brick",
 	stone = "default:stone",
 	glass = "default:glass",
+	baked_potato = "farming:baked_potato",
+	cocoa_beans = "farming:cocoa_beans"
 }
 
 add_groups("default:apple", {food_apple = 1})
@@ -100,6 +102,8 @@ if farming.mcl then
 	a.clay_brick = "mcl_core:clay_lump"
 	a.stone = "mcl_core:stone"
 	a.glass = "mcl_core:glass"
+	a.baked_potato = "mcl_farming:potato_item_baked"
+	a.cocoa_beans = "mcl_cocoas:cocoa_beans"
 
 	-- add missing groups for recipes to work properly
 

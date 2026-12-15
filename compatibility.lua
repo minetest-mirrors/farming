@@ -15,6 +15,10 @@ farming.add_eatable("default:blueberries", 1)
 farming.add_eatable("flowers:mushroom_brown", 1)
 farming.add_eatable("flowers:mushroom_red", -5)
 
+-- Get food list
+
+local a = farming.recipe_items
+
 --= Aliases
 
 -- Banana
@@ -72,10 +76,10 @@ alias("farming_plus:carrot_item", "farming:carrot")
 
 -- Cocoa
 
-alias("farming_plus:cocoa_sapling", "farming:cocoa_beans")
+alias("farming_plus:cocoa_sapling", a.cocoa_beans)
 alias("farming_plus:cocoa_leaves", "default:leaves")
 alias("farming_plus:cocoa", "default:apple")
-alias("farming_plus:cocoa_bean", "farming:cocoa_beans")
+alias("farming_plus:cocoa_bean", a.cocoa_beans)
 
 -- Orange
 
