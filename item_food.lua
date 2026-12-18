@@ -356,7 +356,8 @@ core.register_node("farming:glass_water", {
 	paramtype = "light",
 	tiles = {"farming_water_glass.png"},
 	groups = {
-		vessel = 1, handy = 1, dig_immediate = 3, attached_node = 1, drink = 1
+		vessel = 1, handy = 1, dig_immediate = 3, attached_node = 1, drink = 1,
+		food_glass_water = 1
 	},
 	is_ground_content = false,
 	sounds = farming.node_sound_defaults(),
