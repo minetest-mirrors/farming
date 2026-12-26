@@ -43,7 +43,7 @@ core.register_node("farming:kiwi_leaves", {
 	drop = {
 		max_items = 1,
 		items = {
-			{items = {"farming:kiwi_sapling"}, rarity = 20},
+			{items = {"farming:kiwi_sapling"}, rarity = 10},
 			{items = {"farming:kiwi_leaves"}}
 		}
 	},
